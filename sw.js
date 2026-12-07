@@ -1,5 +1,5 @@
-const C='rotacerta-local-28-refresh';
-const files=['./','./index.html','./app.js','./app.js?v=28','./manifest.webmanifest','./manifest.webmanifest?v=28','./logo-rota.svg','./rota-180.png','./rota-192.png','./rota-512.png'];
+const C='rotacerta-local-29-calendar';
+const files=['./','./index.html','./app.js','./app.js?v=29','./manifest.webmanifest','./manifest.webmanifest?v=29','./logo-rota.svg','./rota-180.png','./rota-192.png','./rota-512.png'];
 const scope=self.registration.scope;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(files.map(f=>new Request(new URL(f,scope),{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('rotacerta-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
